@@ -1,0 +1,51 @@
+README – Projekt ausführen (Windows)
+
+Dieses Projekt ist ein kleiner Python‑Prototyp, der synthetische Berichtstexte erzeugt, daraus strukturierte Felder extrahiert und anschließend Qualitätsmetriken sowie Plots und einen kurzen Report erstellt.
+Alle Daten sind synthetisch (keine echten Patientendaten).
+
+Voraussetzungen
+- Windows
+- Python 3.12 oder neuer (Installation muss im PATH verfügbar sein)
+- Internetzugang für das einmalige Installieren der Pakete
+
+1) Projektordner öffnen
+- Entpacke/öffne den Projektordner (z.B. D:\kkr_pipeline)
+- Öffne dort eine PowerShell (oder VS Code Terminal)
+
+2) Virtuelle Umgebung anlegen (empfohlen)
+In PowerShell im Projektordner ausführen:
+
+    python -m venv .venv
+
+3) Virtuelle Umgebung aktivieren
+    .venv\Scripts\Activate.ps1
+
+Falls PowerShell meldet, dass Skripte nicht ausgeführt werden dürfen, einmalig ausführen:
+    Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy RemoteSigned
+
+Danach erneut aktivieren:
+    .venv\Scripts\Activate.ps1
+
+4) Abhängigkeiten installieren
+    python -m pip install --upgrade pip
+    pip install pandas matplotlib tabulate
+
+Optional (falls eine requirements.txt vorhanden ist):
+    pip install -r requirements.txt
+
+5) Script starten
+    python pipeline.py
+
+6) Erwartete Outputs (werden im Projektordner erstellt/überschrieben)
+- synthetic_cases.csv          (Ground Truth + synthetischer Text)
+- incoming_texts.csv           (nur Texte)
+- extracted.csv                (extrahierte Felder)
+- metrics.csv                  (Qualitätsmetriken)
+- report.md                    (Kurzreport)
+- examples_missing_source.csv  (Beispielfälle, wo source fehlt)
+- plots/accuracy_by_field.png  (Plot: Accuracy)
+- plots/missing_rate_by_field.png (Plot: Missing Rate)
+
+Hinweis zur Reproduzierbarkeit
+- Wenn im Code ein fester Seed gesetzt ist, sind die Ergebnisse bei jedem Lauf gleich.
+- Wenn seed=None gesetzt ist, werden bei jedem Lauf neue synthetische Daten erzeugt.

@@ -1,0 +1,40 @@
+# ===== Projekt-Setup (Windows / PowerShell) =====
+# Ziel: Virtuelle Umgebung erstellen, aktivieren, alle benötigten Pakete installieren
+# und typische Probleme (Execution Policy / fehlende Pakete) vermeiden.
+
+# 0) In den Projektordner wechseln (Beispielpfad)
+cd D:\kkr_pipeline
+
+# 1) Virtuelle Umgebung erstellen (damit alle Pakete nur für dieses Projekt installiert werden)
+python -m venv .venv
+
+# 2) (Problemfix) Falls PowerShell meldet:
+# "Die Ausführung von Skripts ist auf diesem System deaktiviert"
+# Dann EINMALIG für deinen Windows-User erlauben (sicherer Standard für lokale Skripte):
+Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy RemoteSigned
+
+# 3) Virtuelle Umgebung aktivieren (danach steht vorne im Terminal meistens "(.venv)")
+.venv\Scripts\Activate.ps1
+
+# 4) pip aktualisieren (hilft gegen Installationsprobleme)
+python -m pip install --upgrade pip
+
+# 5) Benötigte Bibliotheken installieren
+# - pandas: CSV/Datenverarbeitung
+# - matplotlib: Diagramme/Bilder erzeugen
+# - tabulate: nötig für pandas.DataFrame.to_markdown() (Report als Markdown-Tabelle)
+pip install pandas matplotlib tabulate
+
+# 6) Installation testen (soll "ok" ausgeben)
+python -c "import pandas, matplotlib, tabulate; print('ok')"
+
+# 7) Script ausführen (erzeugt CSVs, Plots und report.md)
+python pipeline.py
+
+# ===== Bibliotheken im Code =====
+# Standardbibliothek (kommt mit Python, muss man NICHT installieren):
+# - re, random, datetime, os
+# Externe Pakete (müssen per pip installiert werden):
+# - pandas
+# - matplotlib
+# - tabulate

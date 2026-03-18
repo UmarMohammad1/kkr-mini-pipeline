@@ -1,0 +1,11 @@
+# Mini-Pipeline: Parsing (synthetische) Krebsregistermeldungen
+
+## Ziel
+Prototyp, der unstrukturierte Berichtstexte in strukturierte Felder überführt (Parsing), inklusive Qualitätsmetriken und Visualisierung.
+Alle Daten sind synthetisch (keine echten Patientendaten).
+
+## Setup
+```powershell
+python -m venv .venv
+.venv\Scripts\Activate.ps1
+pip install pandas matplotlib tabulate
